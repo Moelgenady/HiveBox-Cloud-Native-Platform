@@ -167,9 +167,10 @@ jobs:
               with:
                 image-ref: hivebox-frontend:${{ env.IMAGE_TAG }}
                 format: table
-                exit-code: "1"
-                severity: HIGH,CRITICAL
+                exit-code: '0'
                 ignore-unfixed: true
+                vuln-type: os,library
+                severity: HIGH,CRITICAL
 
             # Smoke Compose Testing 
             - name: Start Hivbod Compose

@@ -2,7 +2,7 @@ name: CD - Publish Images to GHCR
 
 on:
   workflow_run:
-    workflows: [" HiveBox CI"]
+    workflows: ["HiveBox CI"]
     types:
       - completed
     branches:
@@ -64,6 +64,7 @@ jobs:
                 context: ./backend
                 file: ./backend/Dockerfile
                 push: false
+                load: true 
                 tags: |
                     ${{ env.IMAGE_NAME }}-backend:${{ env.IMAGE_TAG }}
                 cache-from: type=gha,scope=backend
@@ -74,7 +75,8 @@ jobs:
               with:
                 context: ./frontend
                 file: ./frontend/Dockerfile
-                push: true
+                push: false
+                load: true  
                 tags: |
                     ${{ env.IMAGE_NAME }}-frontend:${{ env.IMAGE_TAG }}
                 cache-from: type=gha,scope=frontend

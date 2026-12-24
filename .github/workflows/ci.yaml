@@ -185,9 +185,11 @@ jobs:
                 EOF    
 
             # Smoke Compose Testing 
-            - name: Start Hivbod Compose
+            - name: Start HiveBox Docker Compose
               run: docker compose up -d --build
-               
+  
+            - name: Wait for frontend
+              run: sleep 10
 
             - name: Test frontend
               run: curl -f http://localhost:8080/

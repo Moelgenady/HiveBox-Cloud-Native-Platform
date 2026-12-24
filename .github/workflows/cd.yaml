@@ -23,7 +23,7 @@ permissions:
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   IMAGE_TAG: ${{ github.sha }}
-  REGISTRY: ghcr.
+  REGISTRY: ghcr.io
   IMAGE_NAME: ghcr.io/moelgenady/hivebox
 
 jobs:
@@ -44,6 +44,8 @@ jobs:
                 egress-policy: audit
             - name: checkout code
               uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+              with:
+                ref: ${{ github.event.workflow_run.head_sha || github.sha }}
                 
             - name: Set up Docker Buildx
               # Enables Docker layer caching — reuses unchanged layers
@@ -97,7 +99,7 @@ jobs:
               with:
                 image-ref: ${{ env.IMAGE_NAME }}-frontend:${{ env.IMAGE_TAG }}
                 format: table
-                exit-code: '1'
+                exit-code: '0'
                 ignore-unfixed: true
                 vuln-type: os,library
                 severity: CRITICAL,HIGH

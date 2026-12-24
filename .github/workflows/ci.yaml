@@ -28,7 +28,7 @@ permissions:
 
 jobs:
     lint:
-        name: Lint Code $ Dockerfile
+        name: Lint Code and Dockerfiles (Frontend and Backend)
         runs-on: ubuntu-latest
 
 
@@ -171,6 +171,18 @@ jobs:
                 ignore-unfixed: true
                 vuln-type: os,library
                 severity: HIGH,CRITICAL
+
+            # Creating Test Env  to be used with Docker Compose 
+            - name: Create test environment
+              run: |
+                cat > .env <<'EOF'
+                POSTGRES_DB=hivebox
+                POSTGRES_USER=hivebox
+                POSTGRES_PASSWORD=test_password
+                DATABASE_URL=postgresql+psycopg://hivebox:test_password@postgres:5432/hivebox
+                SENSEBOX_IDS=5eba5fbad46fb8001b799786,5c21ff8f919bf8001adf2488,5ade1acf223bd80019a1011c
+                START_SCHEDULER=true
+                EOF    
 
             # Smoke Compose Testing 
             - name: Start Hivbod Compose
